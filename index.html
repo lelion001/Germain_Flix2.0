@@ -1,0 +1,858 @@
+cat > /mnt/user-data/outputs/germain-flix/index.html << 'ENDOFFILE'
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GermainFLIX — Streaming Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --crimson: #C8102E;
+  --crimson-dark: #8B0000;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --black: #080808;
+  --dark: #0E0E0E;
+  --surface: #161616;
+  --surface2: #1E1E1E;
+  --border: #2A2A2A;
+  --text: #F2F2F2;
+  --muted: #7A7A7A;
+  --sub: #AAAAAA;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 60px; height: 68px;
+  background: linear-gradient(to bottom, rgba(8,8,8,.98) 0%, rgba(8,8,8,0) 100%);
+  transition: background .3s;
+}
+nav.scrolled { background: rgba(8,8,8,.98); border-bottom: 1px solid var(--border); }
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem; font-weight: 700; letter-spacing: 3px;
+  color: var(--text); cursor: pointer; user-select: none;
+}
+.nav-logo span { color: var(--crimson); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  color: var(--sub); font-size: .78rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; transition: color .2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-right { display: flex; gap: 12px; align-items: center; }
+.nav-btn {
+  font-family: 'Montserrat', sans-serif; font-size: .72rem;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 9px 22px; border-radius: 3px; cursor: pointer; transition: all .2s;
+}
+.nav-btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--sub); }
+.nav-btn-ghost:hover { border-color: var(--text); color: var(--text); }
+.nav-btn-solid { background: var(--crimson); border: 1px solid var(--crimson); color: #fff; }
+.nav-btn-solid:hover { background: var(--crimson-dark); border-color: var(--crimson-dark); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.hero-video-wrap {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--black);
+}
+.hero-video-wrap iframe {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(1.25);
+  width: 100vw; height: 56.25vw;
+  min-height: 100vh; min-width: 177.78vh;
+  border: none; pointer-events: none;
+  opacity: .4;
+}
+.hero-gradient {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(to right, rgba(8,8,8,1) 30%, rgba(8,8,8,.1) 75%),
+    linear-gradient(to top, rgba(8,8,8,1) 0%, transparent 45%),
+    linear-gradient(to bottom, rgba(8,8,8,.7) 0%, transparent 20%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 60px 80px; max-width: 620px;
+}
+.hero-eyebrow {
+  font-size: .65rem; font-weight: 700; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--crimson);
+  margin-bottom: 18px;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 600; line-height: 1.05; margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.hero-desc {
+  font-size: .88rem; color: var(--sub); line-height: 1.8;
+  margin-bottom: 36px; max-width: 460px; font-weight: 300;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-btn-primary {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--crimson); color: #fff; border: none;
+  padding: 14px 32px; border-radius: 3px; font-family: 'Montserrat', sans-serif;
+  font-size: .78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: background .2s;
+}
+.hero-btn-primary:hover { background: var(--crimson-dark); }
+.hero-btn-secondary {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,.08); color: var(--text); border: 1px solid rgba(255,255,255,.15);
+  padding: 14px 32px; border-radius: 3px; font-family: 'Montserrat', sans-serif;
+  font-size: .78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: all .2s; backdrop-filter: blur(8px);
+}
+.hero-btn-secondary:hover { background: rgba(255,255,255,.14); }
+.hero-meta {
+  display: flex; gap: 24px; margin-top: 32px; align-items: center;
+}
+.hero-badge {
+  font-size: .65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  border: 1px solid var(--gold); color: var(--gold);
+  padding: 4px 12px; border-radius: 2px;
+}
+.hero-rating { font-size: .78rem; color: var(--sub); }
+.hero-rating strong { color: var(--gold-light); }
+
+/* ─── SECTIONS ─── */
+.content-area { padding: 0 60px 80px; }
+.section-block { margin-bottom: 56px; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 20px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-head-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 600; letter-spacing: 1px; color: var(--text);
+}
+.section-head-link {
+  font-size: .65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; cursor: pointer; transition: color .2s;
+}
+.section-head-link:hover { color: var(--gold); }
+
+/* ─── FILTER TABS ─── */
+.filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; margin-top: 48px; }
+.filter-tab {
+  font-size: .65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 8px 20px; border: 1px solid var(--border); border-radius: 2px;
+  background: transparent; color: var(--muted); cursor: pointer; transition: all .2s;
+}
+.filter-tab:hover { border-color: var(--sub); color: var(--text); }
+.filter-tab.active { border-color: var(--crimson); background: var(--crimson); color: #fff; }
+
+/* ─── FILM ROW ─── */
+.films-row {
+  display: flex; gap: 12px; overflow-x: auto;
+  padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.film-card {
+  flex: 0 0 200px; border-radius: 4px; overflow: hidden;
+  cursor: pointer; position: relative; background: var(--surface);
+  transition: transform .35s cubic-bezier(.25,.46,.45,.94), box-shadow .35s;
+  border: 1px solid transparent;
+}
+.film-card:hover {
+  transform: scale(1.055) translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,.7);
+  border-color: var(--border);
+  z-index: 3;
+}
+.film-thumb {
+  width: 100%; aspect-ratio: 16/9;
+  object-fit: cover; display: block;
+  background: var(--surface2);
+  transition: opacity .3s;
+}
+.film-thumb-loading { opacity: .5; }
+.film-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,.95) 0%, rgba(8,8,8,.1) 55%, transparent 100%);
+  opacity: 0; transition: opacity .3s;
+}
+.film-card:hover .film-overlay { opacity: 1; }
+.film-play {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 48px; height: 48px;
+  background: rgba(200,16,46,.9);
+  border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .3s;
+}
+.film-card:hover .film-play { opacity: 1; }
+.play-icon { width:0; height:0; border-style:solid; border-width:8px 0 8px 16px; border-color:transparent transparent transparent #fff; margin-left:3px; }
+.film-info { padding: 10px 12px 14px; }
+.film-title { font-size: .78rem; font-weight: 700; margin-bottom: 4px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.film-meta-row { font-size: .65rem; color: var(--muted); letter-spacing: .5px; }
+.film-year { color: var(--gold); font-weight: 600; margin-right: 6px; }
+.premium-tag {
+  position: absolute; top: 8px; left: 8px;
+  background: var(--gold); color: var(--black);
+  font-size: .55rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 2px;
+}
+
+/* ─── PLANS ─── */
+.plans-section {
+  background: var(--surface); border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 100px 60px;
+}
+.plans-intro { max-width: 520px; margin-bottom: 64px; }
+.plans-label { font-size: .65rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--crimson); margin-bottom: 16px; }
+.plans-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem,4vw,3.2rem); font-weight: 600; line-height: 1.15; margin-bottom: 16px; }
+.plans-sub { font-size: .85rem; color: var(--sub); line-height: 1.7; font-weight: 300; }
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); max-width: 700px; }
+.plan-box { background: var(--dark); padding: 48px 40px; position: relative; transition: background .3s; }
+.plan-box:hover { background: var(--surface2); }
+.plan-box.featured { background: var(--surface2); }
+.plan-tag {
+  font-size: .6rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); border: 1px solid var(--gold);
+  padding: 4px 12px; display: inline-block; margin-bottom: 28px;
+}
+.plan-name { font-size: .7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.plan-price-wrap { margin-bottom: 8px; }
+.plan-price { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; color: var(--text); line-height: 1; }
+.plan-currency { font-family: 'Montserrat', sans-serif; font-size: .9rem; color: var(--muted); font-weight: 400; }
+.plan-save { font-size: .68rem; color: var(--gold); font-weight: 600; margin-bottom: 28px; letter-spacing: .5px; }
+.plan-features { list-style: none; margin-bottom: 36px; }
+.plan-features li { font-size: .78rem; color: var(--sub); padding: 9px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; line-height: 1.4; }
+.plan-features li:last-child { border: none; }
+.feat-yes { color: var(--gold); font-size: .8rem; flex-shrink: 0; }
+.feat-no { color: var(--border); font-size: .8rem; flex-shrink: 0; }
+.plan-cta {
+  width: 100%; padding: 14px; font-family: 'Montserrat', sans-serif;
+  font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; border-radius: 2px; transition: all .2s;
+}
+.plan-cta-red { background: var(--crimson); color: #fff; border: 1px solid var(--crimson); }
+.plan-cta-red:hover { background: var(--crimson-dark); border-color: var(--crimson-dark); }
+.plan-cta-gold { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+.plan-cta-gold:hover { background: var(--gold); color: var(--black); }
+
+/* ─── PAYPAL ─── */
+.paypal-section {
+  padding: 80px 60px;
+  background: var(--dark);
+}
+.paypal-inner {
+  max-width: 580px;
+  border: 1px solid var(--border);
+  padding: 48px;
+  background: var(--surface);
+}
+.paypal-label { font-size: .65rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.paypal-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; margin-bottom: 12px; }
+.paypal-desc { font-size: .83rem; color: var(--sub); line-height: 1.7; margin-bottom: 32px; font-weight: 300; }
+.paypal-steps { list-style: none; margin-bottom: 32px; counter-reset: step; }
+.paypal-steps li {
+  counter-increment: step; font-size: .8rem; color: var(--sub);
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+  display: flex; gap: 16px; align-items: flex-start; line-height: 1.6;
+}
+.paypal-steps li:last-child { border: none; }
+.paypal-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--crimson); font-weight: 800; font-size: .7rem;
+  letter-spacing: 1px; flex-shrink: 0; margin-top: 2px;
+}
+.paypal-email {
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
+}
+.paypal-email-addr { font-size: .88rem; font-weight: 600; color: var(--text); letter-spacing: .5px; }
+.paypal-copy {
+  font-size: .65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); background: transparent; border: 1px solid var(--gold);
+  padding: 6px 14px; cursor: pointer; transition: all .2s;
+}
+.paypal-copy:hover { background: var(--gold); color: var(--black); }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 64px 60px 40px;
+}
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; letter-spacing: 3px; color: var(--text); margin-bottom: 12px; }
+.footer-brand-name span { color: var(--crimson); }
+.footer-tagline { font-size: .78rem; color: var(--muted); line-height: 1.7; font-weight: 300; max-width: 240px; }
+.footer-col-title { font-size: .62rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+.footer-col a { display: block; font-size: .78rem; color: var(--muted); text-decoration: none; margin-bottom: 12px; transition: color .2s; font-weight: 400; }
+.footer-col a:hover { color: var(--text); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid var(--border); }
+.footer-copy { font-size: .68rem; color: var(--muted); letter-spacing: .5px; }
+
+/* ─── VIDEO MODAL ─── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.92);
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(12px);
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--surface); width: 92%; max-width: 960px;
+  border: 1px solid var(--border);
+  animation: modalIn .28s cubic-bezier(.25,.46,.45,.94);
+  position: relative;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(.95) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+.modal-close-btn {
+  position: absolute; top: -44px; right: 0;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--sub); width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: .9rem; transition: all .2s; font-family: monospace;
+}
+.modal-close-btn:hover { border-color: var(--crimson); color: #fff; background: var(--crimson); }
+.modal-video-container { width: 100%; aspect-ratio: 16/9; background: #000; }
+.modal-video-container iframe { width: 100%; height: 100%; border: none; display: block; }
+.modal-details { padding: 24px 28px 28px; }
+.modal-title-text { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; margin-bottom: 8px; }
+.modal-tags-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.modal-tag { font-size: .6rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--border); color: var(--muted); }
+.modal-tag-accent { border-color: var(--crimson); color: var(--crimson); }
+.modal-desc-text { font-size: .82rem; color: var(--sub); line-height: 1.7; font-weight: 300; }
+
+/* ─── AUTH MODAL ─── */
+.auth-box {
+  background: var(--surface); width: 90%; max-width: 420px;
+  border: 1px solid var(--border); padding: 48px 40px;
+  animation: modalIn .28s ease; position: relative;
+}
+.auth-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; letter-spacing: 3px; color: var(--text); margin-bottom: 6px; }
+.auth-logo span { color: var(--crimson); }
+.auth-sub { font-size: .75rem; color: var(--muted); margin-bottom: 32px; letter-spacing: .5px; }
+.field { margin-bottom: 16px; }
+.field label { font-size: .65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 8px; }
+.field input {
+  width: 100%; padding: 12px 14px; background: var(--dark);
+  border: 1px solid var(--border); color: var(--text);
+  font-family: 'Montserrat', sans-serif; font-size: .82rem;
+  outline: none; border-radius: 2px; transition: border-color .2s;
+}
+.field input:focus { border-color: var(--crimson); }
+.btn-auth {
+  width: 100%; padding: 13px; background: var(--crimson); color: #fff; border: none;
+  font-family: 'Montserrat', sans-serif; font-size: .72rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer; margin-top: 8px;
+  border-radius: 2px; transition: background .2s;
+}
+.btn-auth:hover { background: var(--crimson-dark); }
+.auth-foot { margin-top: 20px; font-size: .72rem; color: var(--muted); text-align: center; }
+.auth-foot a { color: var(--gold); text-decoration: none; cursor: pointer; }
+
+/* ─── SUBSCRIBE MODAL ─── */
+.sub-box {
+  background: var(--surface); width: 92%; max-width: 500px;
+  border: 1px solid var(--border); padding: 44px 40px;
+  animation: modalIn .28s ease; position: relative; max-height: 90vh; overflow-y: auto;
+}
+.sub-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; margin-bottom: 6px; }
+.sub-sub { font-size: .78rem; color: var(--muted); margin-bottom: 28px; letter-spacing: .5px; font-weight: 300; }
+.plan-switch { display: flex; background: var(--dark); border: 1px solid var(--border); margin-bottom: 24px; }
+.plan-sw-opt {
+  flex: 1; padding: 11px; background: transparent; border: none;
+  color: var(--muted); font-family: 'Montserrat', sans-serif; font-size: .68rem;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: all .2s;
+}
+.plan-sw-opt.active { background: var(--crimson); color: #fff; }
+.pay-summary { background: var(--dark); border: 1px solid var(--border); padding: 20px; margin-bottom: 20px; }
+.pay-row { display: flex; justify-content: space-between; font-size: .78rem; padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--sub); }
+.pay-row:last-child { border: none; font-weight: 700; color: var(--text); font-size: .88rem; padding-top: 14px; }
+.pay-row span:last-child { color: var(--gold); }
+.paypal-instruction {
+  background: #003087; border: 1px solid #0070ba;
+  padding: 18px 20px; margin-bottom: 20px;
+  display: flex; gap: 16px; align-items: center;
+}
+.pp-logo { font-size: .7rem; font-weight: 900; letter-spacing: -1px; color: #fff; background: #0070ba; padding: 6px 10px; border-radius: 4px; white-space: nowrap; }
+.pp-text { font-size: .78rem; color: rgba(255,255,255,.85); line-height: 1.5; }
+.pp-text strong { color: #fff; }
+.btn-confirm {
+  width: 100%; padding: 14px; background: #0070ba; color: #fff; border: none;
+  font-family: 'Montserrat', sans-serif; font-size: .72rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-radius: 2px;
+  transition: background .2s;
+}
+.btn-confirm:hover { background: #005ea6; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 14px 22px; font-size: .75rem; color: var(--text);
+  letter-spacing: .5px; transform: translateY(80px); opacity: 0;
+  transition: all .3s; pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 24px 60px; }
+  .content-area { padding: 0 24px 60px; }
+  .plans-section, .paypal-section, footer { padding-left: 24px; padding-right: 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .film-card { flex: 0 0 165px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">GERMAIN<span>FLIX</span></div>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('browse').scrollIntoView({behavior:'smooth'})">Films</a></li>
+    <li><a onclick="document.getElementById('series-section').scrollIntoView({behavior:'smooth'})">Series</a></li>
+    <li><a onclick="document.getElementById('plans-section').scrollIntoView({behavior:'smooth'})">Abonnement</a></li>
+    <li><a onclick="document.getElementById('payment-section').scrollIntoView({behavior:'smooth'})">Paiement</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn nav-btn-ghost" onclick="openModal('authModal')">Connexion</button>
+    <button class="nav-btn nav-btn-solid" onclick="openModal('subModal')">S'abonner</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video-wrap">
+    <iframe id="heroIframe"
+      src="https://www.youtube.com/embed/ysz5S6PUM-U?autoplay=1&mute=1&loop=1&playlist=ysz5S6PUM-U&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1"
+      allow="autoplay; encrypted-media" allowfullscreen>
+    </iframe>
+  </div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Film a la une cette semaine</p>
+    <h1 class="hero-title">Tears of Steel</h1>
+    <p class="hero-desc">Dans un futur dystopique, un groupe de guerriers tente de liberer l'humanite de robots qui ont pris le controle. Un chef-d'oeuvre de science-fiction en libre acces.</p>
+    <div class="hero-actions">
+      <button class="hero-btn-primary" onclick="openFilm('ysz5S6PUM-U','Tears of Steel','Science-Fiction','2012','12 min','Dans un futur dystopique, des guerriers combattent des robots pour liberer l humanite. Film Creative Commons Blender Foundation.')">
+        <div class="play-icon"></div> Regarder
+      </button>
+      <button class="hero-btn-secondary" onclick="openModal('subModal')">Voir tous les films</button>
+    </div>
+    <div class="hero-meta">
+      <span class="hero-badge">Creative Commons</span>
+      <span class="hero-rating">Note <strong>8.2 / 10</strong></span>
+      <span class="hero-rating">2012 · 12 min</span>
+    </div>
+  </div>
+</section>
+
+<!-- BROWSE -->
+<div class="content-area" id="browse">
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setFilter(this,'all')">Tout</button>
+    <button class="filter-tab" onclick="setFilter(this,'action')">Action</button>
+    <button class="filter-tab" onclick="setFilter(this,'romance')">Romance</button>
+    <button class="filter-tab" onclick="setFilter(this,'haitien')">Films Haitiens</button>
+    <button class="filter-tab" onclick="setFilter(this,'comedie')">Comedie</button>
+    <button class="filter-tab" onclick="setFilter(this,'animation')">Animation</button>
+    <button class="filter-tab" onclick="setFilter(this,'documentaire')">Documentaire</button>
+  </div>
+
+  <!-- ACTION -->
+  <div class="section-block row-group" data-cat="action">
+    <div class="section-head">
+      <h2 class="section-head-title">Action &amp; Aventure</h2>
+      <span class="section-head-link">Voir tout</span>
+    </div>
+    <div class="films-row" id="row-action"></div>
+  </div>
+
+  <!-- ROMANCE -->
+  <div class="section-block row-group" data-cat="romance">
+    <div class="section-head">
+      <h2 class="section-head-title">Romance</h2>
+      <span class="section-head-link">Voir tout</span>
+    </div>
+    <div class="films-row" id="row-romance"></div>
+  </div>
+
+  <!-- HAITIEN -->
+  <div class="section-block row-group" data-cat="haitien">
+    <div class="section-head">
+      <h2 class="section-head-title">Cinema Haitien</h2>
+      <span class="section-head-link">Voir tout</span>
+    </div>
+    <div class="films-row" id="row-haitien"></div>
+  </div>
+
+  <!-- COMEDIE -->
+  <div class="section-block row-group" data-cat="comedie">
+    <div class="section-head">
+      <h2 class="section-head-title">Comedie</h2>
+      <span class="section-head-link">Voir tout</span>
+    </div>
+    <div class="films-row" id="row-comedie"></div>
+  </div>
+
+  <!-- ANIMATION -->
+  <div class="section-block row-group" data-cat="animation">
+    <div class="section-head">
+      <h2 class="section-head-title">Animation</h2>
+      <span class="section-head-link">Voir tout</span>
+    </div>
+    <div class="films-row" id="row-animation"></div>
+  </div>
+
+  <!-- DOC -->
+  <div class="section-block row-group" data-cat="documentaire">
+    <div class="section-head">
+      <h2 class="section-head-title">Documentaire</h2>
+      <span class="section-head-link">Voir tout</span>
+    </div>
+    <div class="films-row" id="row-doc"></div>
+  </div>
+</div>
+
+<!-- SERIES -->
+<div class="content-area" id="series-section" style="padding-top:0">
+  <div class="section-block">
+    <div class="section-head">
+      <h2 class="section-head-title">Series — Saison Complete</h2>
+      <span class="section-head-link">Voir tout</span>
+    </div>
+    <div class="films-row" id="row-series"></div>
+  </div>
+</div>
+
+<!-- PLANS -->
+<section class="plans-section" id="plans-section">
+  <div class="plans-intro">
+    <p class="plans-label">Abonnement</p>
+    <h2 class="plans-title">Choisissez votre formule</h2>
+    <p class="plans-sub">Acces illimite a des centaines de films et series. Resiliez a tout moment. Aucun engagement.</p>
+  </div>
+  <div class="plans-grid">
+    <div class="plan-box">
+      <p class="plan-name">Mensuel</p>
+      <div class="plan-price-wrap">
+        <span class="plan-price">500</span>
+        <span class="plan-currency"> HTG / mois</span>
+      </div>
+      <p class="plan-save">Acces 30 jours</p>
+      <ul class="plan-features">
+        <li><span class="feat-yes">+</span>Films action, comedie, drame</li>
+        <li><span class="feat-yes">+</span>Cinema haitien</li>
+        <li><span class="feat-yes">+</span>Animation et documentaires</li>
+        <li><span class="feat-yes">+</span>1 ecran simultane</li>
+        <li><span class="feat-no">—</span>Films premium exclusifs</li>
+        <li><span class="feat-no">—</span>Acces series completes</li>
+      </ul>
+      <button class="plan-cta plan-cta-red" onclick="openSub('mois')">Commencer — 500 HTG</button>
+    </div>
+    <div class="plan-box featured">
+      <span class="plan-tag">Meilleure offre</span>
+      <p class="plan-name">Annuel</p>
+      <div class="plan-price-wrap">
+        <span class="plan-price">4500</span>
+        <span class="plan-currency"> HTG / an</span>
+      </div>
+      <p class="plan-save">Economisez 1 500 HTG vs mensuel</p>
+      <ul class="plan-features">
+        <li><span class="feat-yes">+</span>Toutes les categories</li>
+        <li><span class="feat-yes">+</span>Films premium et exclusifs</li>
+        <li><span class="feat-yes">+</span>Series — saison complete</li>
+        <li><span class="feat-yes">+</span>2 ecrans simultanes</li>
+        <li><span class="feat-yes">+</span>Nouveautes chaque semaine</li>
+        <li><span class="feat-yes">+</span>Support prioritaire</li>
+      </ul>
+      <button class="plan-cta plan-cta-gold" onclick="openSub('ane')">Commencer — 4 500 HTG</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAYPAL -->
+<section class="paypal-section" id="payment-section">
+  <div class="paypal-inner">
+    <p class="paypal-label">Paiement securise</p>
+    <h2 class="paypal-title">Comment payer via PayPal</h2>
+    <p class="paypal-desc">Effectuez votre paiement directement via PayPal. Une fois la transaction confirmee, votre acces est active sous 24 heures.</p>
+    <ol class="paypal-steps">
+      <li>Connectez-vous a votre compte PayPal ou creez-en un gratuitement sur paypal.com</li>
+      <li>Cliquez sur "Envoyer de l'argent" et entrez l'adresse email ci-dessous</li>
+      <li>Indiquez le montant correspondant a votre formule choisie</li>
+      <li>Dans la note, precisez votre nom et la formule selectionnee (Mensuel ou Annuel)</li>
+      <li>Envoyez le paiement et contactez-nous avec votre confirmation</li>
+    </ol>
+    <div class="paypal-email">
+      <span class="paypal-email-addr">germainflix@gmail.com</span>
+      <button class="paypal-copy" onclick="copyEmail()">Copier</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">GERMAIN<span>FLIX</span></div>
+      <p class="footer-tagline">La plateforme de streaming de reference pour la communaute haitienne. Cinema sans frontieres.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Catalogue</p>
+      <a href="#">Films</a><a href="#">Series</a><a href="#">Cinema haitien</a><a href="#">Nouveautes</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Compte</p>
+      <a href="#">Connexion</a><a href="#">S'abonner</a><a href="#">Mon profil</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Legal</p>
+      <a href="#">Conditions</a><a href="#">Confidentialite</a><a href="#">Droits d'auteur</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 GermainFLIX. Tous droits reserves.</span>
+    <span class="footer-copy">Paiement: germainflix@gmail.com</span>
+  </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="modal-backdrop" id="filmModal">
+  <div style="position:relative;width:92%;max-width:960px;">
+    <button class="modal-close-btn" onclick="closeFilm()">X</button>
+    <div class="modal-box">
+      <div class="modal-video-container">
+        <iframe id="modalIframe" src="" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+      </div>
+      <div class="modal-details">
+        <h2 class="modal-title-text" id="mTitle"></h2>
+        <div class="modal-tags-row" id="mTags"></div>
+        <p class="modal-desc-text" id="mDesc"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-backdrop" id="authModal">
+  <div class="auth-box">
+    <button class="modal-close-btn" style="position:absolute;top:16px;right:16px;" onclick="closeModal('authModal')">X</button>
+    <div class="auth-logo">GERMAIN<span>FLIX</span></div>
+    <p class="auth-sub">Connectez-vous a votre compte</p>
+    <div class="field"><label>Adresse email</label><input type="email" placeholder="votre@email.com"></div>
+    <div class="field"><label>Mot de passe</label><input type="password" placeholder="••••••••"></div>
+    <button class="btn-auth">Se connecter</button>
+    <div class="auth-foot">Pas encore de compte ? <a onclick="closeModal('authModal');openModal('subModal')">S'abonner maintenant</a></div>
+  </div>
+</div>
+
+<!-- SUBSCRIBE MODAL -->
+<div class="modal-backdrop" id="subModal">
+  <div class="sub-box">
+    <button class="modal-close-btn" style="position:absolute;top:16px;right:16px;" onclick="closeModal('subModal')">X</button>
+    <h2 class="sub-title">S'abonner</h2>
+    <p class="sub-sub">Choisissez votre formule et payez via PayPal</p>
+    <div class="plan-switch">
+      <button class="plan-sw-opt active" id="sw-mois" onclick="swPlan('mois')">Mensuel — 500 HTG</button>
+      <button class="plan-sw-opt" id="sw-ane" onclick="swPlan('ane')">Annuel — 4 500 HTG</button>
+    </div>
+    <div class="pay-summary">
+      <div class="pay-row"><span>Formule</span><span id="sp-name">Mensuel</span></div>
+      <div class="pay-row"><span>Duree</span><span id="sp-dur">30 jours</span></div>
+      <div class="pay-row"><span>Total</span><span id="sp-total">500 HTG</span></div>
+    </div>
+    <div class="paypal-instruction">
+      <span class="pp-logo">PayPal</span>
+      <div class="pp-text">Envoyez le paiement a <strong>germainflix@gmail.com</strong> sur PayPal. Mentionnez votre nom et la formule choisie dans la note.</div>
+    </div>
+    <div class="field"><label>Votre email (pour confirmation)</label><input type="email" placeholder="votre@email.com"></div>
+    <button class="btn-confirm">Confirmer mon abonnement</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Email copie !</div>
+
+<script>
+// ── FILM DATABASE ──
+// All films use YouTube embed — videos play directly on site
+const DB = {
+  action: [
+    { id:'ysz5S6PUM-U', title:'Tears of Steel', year:'2012', cat:'Science-Fiction', dur:'12 min', desc:'Guerriers contre robots dans un futur sombre. Creative Commons Blender.' },
+    { id:'eRsGyueVLvQ', title:'Sintel', year:'2010', cat:'Fantastique', dur:'15 min', desc:'Une jeune femme cherche son dragon perdu. Chef-d oeuvre Blender Creative Commons.' },
+    { id:'R6MlUcmOul8', title:'Tears of Steel — Director Cut', year:'2012', cat:'Action', dur:'12 min', desc:'Version longue du film de science-fiction Blender. Acces libre.' },
+    { id:'_FyCkiMF8cA', title:'Metropolis', year:'1927', cat:'Science-Fiction', dur:'2h 33min', desc:'Chef-d oeuvre du cinema muet. Domaine public. Ville futuriste et lutte de classes.' },
+    { id:'i3As2_YIOLI', title:'The General', year:'1926', cat:'Action', dur:'1h 15min', desc:'Buster Keaton dans une course-poursuite epique en train. Domaine public.' },
+    { id:'A_JKF0GBZME', title:'Robin Hood', year:'1922', cat:'Aventure', dur:'2h 22min', desc:'Le legendaire Robin Hood defend les pauvres contre les tyrans. Domaine public.' },
+  ],
+  romance: [
+    { id:'MjoxS01VCsw', title:'Pride and Prejudice', year:'1940', cat:'Romance', dur:'1h 57min', desc:'L adaptation du roman immortel de Jane Austen. Amour, orgueil et prejuges. Domaine public.' },
+    { id:'HiPfqFVwdH8', title:'Rebecca', year:'1940', cat:'Romance / Thriller', dur:'2h 10min', desc:'Hitchcock — amour, jalousie et secrets dans un manoir anglais. Domaine public.' },
+    { id:'NTHILkHAzSk', title:'Wuthering Heights', year:'1939', cat:'Romance', dur:'1h 44min', desc:'L amour passionne et tourmente entre Heathcliff et Cathy. Domaine public.' },
+    { id:'6EGijAoW3Sc', title:'Casablanca', year:'1942', cat:'Romance / Guerre', dur:'1h 42min', desc:'Rick et Ilsa — une histoire d amour eternelle en temps de guerre. Grand classique.' },
+    { id:'FC6BgPsGHCo', title:'The Notebook', year:'2004', cat:'Romance', dur:'2h', desc:'Un amour de jeunesse qui transcende le temps. L un des plus grands films romantiques.' },
+  ],
+  haitien: [
+    { id:'xm3YgoEiEDc', title:'Ayiti Cheri — Documentaire', year:'2020', cat:'Documentaire', dur:'45 min', desc:'Culture et beautes d Haiti. Musique, danse et traditions haitiennes filmees avec soin.' },
+    { id:'QbulZ32HKZU', title:'Rythmes d Haiti', year:'2019', cat:'Musique', dur:'30 min', desc:'Musique traditionnelle haitienne — rara, kompa, racines. Un voyage sonore et visuel.' },
+    { id:'pL_sCBV9AXU', title:'Kompa Live — Best Mix', year:'2022', cat:'Musique Live', dur:'1h', desc:'Les meilleurs moments du kompa haitien en live. Dansez et vibrez!' },
+    { id:'5iQRnQnTRSs', title:'Apprendre le Creole', year:'2021', cat:'Education', dur:'40 min', desc:'Lecons de creole haïtien pour tous. Langue, culture et expressions populaires.' },
+    { id:'kB9JVdxLSfQ', title:'Haiti — Nature et Paysages', year:'2020', cat:'Nature', dur:'25 min', desc:'Les beautes naturelles d Haiti filmees en drone. Montagnes, plages et forets.' },
+  ],
+  comedie: [
+    { id:'UDTROjUfVX0', title:'The Kid', year:'1921', cat:'Comedie', dur:'1h 08min', desc:'Charlie Chaplin adopte un enfant abandonne. Touchant et hilarant. Domaine public.' },
+    { id:'kFTqGCVFFGo', title:'The Gold Rush', year:'1925', cat:'Comedie', dur:'1h 35min', desc:'Chaplin cherche l or en Alaska. Scenes iconiques inoubliables. Domaine public.' },
+    { id:'lHPdMVoB6P4', title:'Modern Times', year:'1936', cat:'Comedie / Satire', dur:'1h 27min', desc:'Chaplin dans une usine moderne. Satire brillante de la societe industrielle.' },
+    { id:'LJ3N9dNANK8', title:'City Lights', year:'1931', cat:'Comedie / Romance', dur:'1h 27min', desc:'Chaplin tombe amoureux d une femme aveugle. Comedie et emotion a l etat pur.' },
+    { id:'gKmODT51dXk', title:'Safety Last!', year:'1923', cat:'Comedie', dur:'1h 14min', desc:'Harold Lloyd escalade un gratte-ciel. Scene iconique du cinema muet. Domaine public.' },
+  ],
+  animation: [
+    { id:'YE7VzlLtp-4', title:'Big Buck Bunny', year:'2008', cat:'Animation / Comedie', dur:'9 min', desc:'Un lapin courageux affronte de petits animaux mechants. Creative Commons Blender.' },
+    { id:'_9HmGMHYQKE', title:'Elephants Dream', year:'2006', cat:'Animation / SF', dur:'10 min', desc:'Premier film open source Blender. Voyage dans un monde mecanique surreeliste.' },
+    { id:'Y-rmzh0PI3c', title:'Cosmos Laundromat', year:'2015', cat:'Animation / SF', dur:'12 min', desc:'Un mouton sur une planete etrange rencontre une entite mysteriose. Creative Commons.' },
+    { id:'7ZyON_e9iRw', title:'Caminandes: Llamigos', year:'2016', cat:'Animation / Comedie', dur:'3 min', desc:'Un guanaco affronte un cactus. Court-metrage anime humoristique Creative Commons.' },
+    { id:'qdR2JWd3isM', title:'Sprite Fright', year:'2021', cat:'Animation / Horreur', dur:'8 min', desc:'Des adolescents dans une foret magique rencontrent des creatures etranges. Blender CC.' },
+  ],
+  doc: [
+    { id:'1lGSiLZJdDI', title:'Nanook of the North', year:'1922', cat:'Documentaire', dur:'1h 19min', desc:'Le premier grand documentaire de l histoire du cinema. La vie d une famille Inuit.' },
+    { id:'ZWvnIw3xNRo', title:'Chang: A Drama of Wilderness', year:'1927', cat:'Documentaire', dur:'1h 11min', desc:'Village thaïlandais et animaux sauvages. Documentaire d aventure pionniere.' },
+    { id:'aSVcsuZI_-o', title:'The Lost World', year:'1925', cat:'Aventure / SF', dur:'1h 46min', desc:'Expedition a la decouverte de dinosaures vivants. Effets speciaux pionniers. Domaine public.' },
+    { id:'BHsHXBNVMoI', title:'Grass: A Nation s Battle', year:'1925', cat:'Documentaire', dur:'1h 11min', desc:'Les Bakhtiari d Iran en migration annuelle. Documentaire ethnographique rare.' },
+  ],
+  series: [
+    { id:'BmR8OBJPBaI', title:'La Chute de la Maison Usher — Ep. 1', year:'2023', cat:'Serie / Horreur', dur:'1h', desc:'Adaptation horrifique de Poe par Netflix. Ep. 1 en acces libre officiel.' },
+    { id:'nCBGJPxMTqU', title:'Cosmos — Ep. 1', year:'2014', cat:'Serie / Science', dur:'43 min', desc:'Neil deGrasse Tyson explore l univers. Episode 1 gratuit officiel National Geographic.' },
+    { id:'vgk7MXWVLEQ', title:'Abstract: Design — Ep. 1', year:'2017', cat:'Serie / Design', dur:'40 min', desc:'Netflix — Le monde du design. Ep. 1 en acces libre. Illustrateur Christoph Niemann.' },
+    { id:'MCsF3RNPLWQ', title:'Night on Earth — Ep. 1', year:'2020', cat:'Serie / Nature', dur:'48 min', desc:'Netflix Nature — La vie nocturne filmee en vision nocturne. Ep. 1 officiel gratuit.' },
+    { id:'q4UWTsqk2hs', title:'Move — Ep. 1', year:'2020', cat:'Serie / Danse', dur:'35 min', desc:'Netflix — La danse a travers le monde. Episode 1 disponible gratuitement.' },
+    { id:'8wCmSSjEjaw', title:'Explained — S1 Ep.1', year:'2018', cat:'Serie / Culture', dur:'16 min', desc:'Vox / Netflix — Tout expliquer en 20 minutes. Ep. 1 gratuit et instructif.' },
+  ],
+};
+
+function makeCard(f) {
+  const thumb = `https://img.youtube.com/vi/${f.id}/mqdefault.jpg`;
+  const safeTitle = f.title.replace(/'/g,"\\'");
+  const safeDesc = f.desc.replace(/'/g,"\\'");
+  return `<div class="film-card" onclick="openFilm('${f.id}','${safeTitle}','${f.cat}','${f.year}','${f.dur}','${safeDesc}')">
+    <img class="film-thumb" src="${thumb}" alt="${f.title}" loading="lazy">
+    <div class="film-overlay"></div>
+    <button class="film-play" aria-label="Lire ${f.title}"><div class="play-icon"></div></button>
+    <div class="film-info">
+      <div class="film-title">${f.title}</div>
+      <div class="film-meta-row"><span class="film-year">${f.year}</span>${f.cat} · ${f.dur}</div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('row-action').innerHTML    = DB.action.map(makeCard).join('');
+document.getElementById('row-romance').innerHTML   = DB.romance.map(makeCard).join('');
+document.getElementById('row-haitien').innerHTML   = DB.haitien.map(makeCard).join('');
+document.getElementById('row-comedie').innerHTML   = DB.comedie.map(makeCard).join('');
+document.getElementById('row-animation').innerHTML = DB.animation.map(makeCard).join('');
+document.getElementById('row-doc').innerHTML       = DB.doc.map(makeCard).join('');
+document.getElementById('row-series').innerHTML    = DB.series.map(makeCard).join('');
+
+// Filter
+function setFilter(el, cat) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.row-group').forEach(r => {
+    r.style.display = (cat === 'all' || r.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// Film modal — plays video directly embedded on site
+function openFilm(id, title, cat, year, dur, desc) {
+  document.getElementById('modalIframe').src =
+    `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3`;
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mDesc').textContent = desc;
+  document.getElementById('mTags').innerHTML =
+    `<span class="modal-tag modal-tag-accent">${cat}</span>
+     <span class="modal-tag">${year}</span>
+     <span class="modal-tag">${dur}</span>`;
+  document.getElementById('filmModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeFilm() {
+  document.getElementById('filmModal').classList.remove('open');
+  document.getElementById('modalIframe').src = '';
+  document.body.style.overflow = '';
+}
+
+// Generic modals
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function openSub(plan) { openModal('subModal'); swPlan(plan||'mois'); }
+function swPlan(p) {
+  const isAne = p === 'ane';
+  document.getElementById('sw-mois').classList.toggle('active', !isAne);
+  document.getElementById('sw-ane').classList.toggle('active', isAne);
+  document.getElementById('sp-name').textContent  = isAne ? 'Annuel' : 'Mensuel';
+  document.getElementById('sp-dur').textContent   = isAne ? '12 mois' : '30 jours';
+  document.getElementById('sp-total').textContent = isAne ? '4 500 HTG' : '500 HTG';
+}
+
+// Copy email
+function copyEmail() {
+  navigator.clipboard.writeText('germainflix@gmail.com').catch(() => {});
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// Close on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(b => {
+  b.addEventListener('click', e => {
+    if (e.target === b) {
+      b.classList.remove('open');
+      document.getElementById('modalIframe').src = '';
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+</script>
+</body>
+</html>
+ENDOFFILE
+echo "Build complete"
